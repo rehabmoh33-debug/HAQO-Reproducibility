@@ -223,3 +223,34 @@ were not retained in the current package.
 
 This limitation is explicitly documented in the
 reproducibility protocol.
+
+## 15. Historical Baseline-Only 10GB Experiment
+
+A separate historical PostgreSQL baseline experiment was conducted
+using the TPC-DS Q3-Q10 workload on the `tpcds_10gb` database.
+
+This experiment is documented independently and must not be
+combined with the corrected unified multi-scale HAQO evaluation.
+
+**Available artifacts:**
+
+- Results CSV:
+  `results/baseline_10gb/haqo_final_baseline_10gb_results.csv`
+- Experimental protocol:
+  `documentation/baseline_10gb_protocol.md`
+
+The CSV contains three execution-time measurements per query,
+the median execution and planning times, and one complete
+EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) plan per query.
+
+Each saved JSON plan corresponds to the final repetition.
+The first two repetition plans were not retained.
+
+The original experiment script is not included because it
+contains a hard-coded database credential. A sanitized script
+is required before this historical experiment can be reproduced
+directly from the repository.
+
+The historical baseline results are provided as a separate
+reference artifact. They are not part of the corrected
+multi-scale aggregate results reported in this README.
