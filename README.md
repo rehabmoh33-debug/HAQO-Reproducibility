@@ -104,3 +104,55 @@ python3 scripts/haqo_unified_multiscale_controlled_corrected.py
 
 The experiment uses three repetitions per query and condition.
 Existing result files are not overwritten.
+
+## 10. Historical 10GB Hybrid Learning Outputs
+
+This directory contains the historical outputs associated with
+the 10GB hybrid feature-based action-ranking workflow.
+
+Directory:
+`results/legacy_10gb/`
+
+### Files
+
+| File | Description |
+|---|---|
+| `haqo_hybrid_training_history_10gb_corrected.csv` | Records query IDs, hybrid states, evaluated actions, baseline execution times, action execution times, observed rewards, and aggregated Q-values. |
+| `haqo_hybrid_q_table_10gb_corrected.csv` | Stores the aggregated value for each observed state-action pair. |
+| `haqo_hybrid_learned_policy_10gb_corrected.csv` | Stores the action with the highest aggregated value for each observed state. |
+
+### Value Estimation Method
+
+The historical implementation calculates the reward as:
+
+`(baseline_execution_time - action_execution_time) / baseline_execution_time`
+
+For each state-action pair, the stored value is the arithmetic mean
+of the observed rewards:
+
+`Q(S,A) = sum of observed rewards / number of observations`
+
+The policy selects the action with the highest estimated value
+among the actions recorded for each observed state.
+
+Although the implementation defines an alpha parameter, the
+value aggregation shown in this workflow uses the arithmetic mean
+of observed rewards rather than a conventional temporal-difference
+Q-learning update.
+
+Accordingly, this implementation is described as empirical
+state-action value estimation and action ranking.
+
+### Scope and Limitations
+
+- These files document a historical 10GB workflow.
+- They are separate from the corrected unified multi-scale
+  evaluation reported in Sections 4–9.
+- The training history contains 16 action-evaluation records.
+- The Q-table contains 12 state-action entries.
+- The learned policy contains 6 observed states.
+- The policy describes decisions for observed states only;
+  it does not establish generalization to unseen states.
+- The associated generation script and original database
+  inputs must be reviewed separately before claiming that
+  this historical workflow can be independently reproduced.
