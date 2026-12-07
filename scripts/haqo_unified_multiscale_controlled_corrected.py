@@ -4,7 +4,7 @@ Corrected unified controlled multi-scale HAQO experiment.
 
 - Runs Q3-Q10 on TPC-DS 1GB, 5GB, and 10GB.
 - Measures PostgreSQL Baseline and the fixed HAQO action separately.
-- Uses balanced, randomized within-repetition order to reduce systematic
+- Uses randomized within-repetition order to reduce systematic
   baseline-first/cache-warming bias (does not clear PostgreSQL/OS caches).
 - Records actual Join node types from EXPLAIN JSON.
 - Uses explicit planner settings for Hash Join and Nested Loop candidates.
@@ -20,8 +20,10 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
-HOME = Path.home()
-DECISIONS_FILE = HOME / "haqo_final_hybrid_results.csv"
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+DECISIONS_FILE = PROJECT_DIR / "decisions" / "haqo_final_hybrid_results.csv"
+RESULTS_DIR = PROJECT_DIR / "results"
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 DOCKER_CONTAINER = "haqo-postgres"
 DB_USER = "postgres"
 DATABASES = {
@@ -33,8 +35,8 @@ REPETITIONS = 3
 RANDOM_SEED = 20261129
 
 RUN_ID = datetime.now().strftime("%Y%m%d_%H%M%S")
-RAW_FILE = HOME / f"haqo_unified_multiscale_corrected_raw_{RUN_ID}.csv"
-SUMMARY_FILE = HOME / f"haqo_unified_multiscale_corrected_summary_{RUN_ID}.csv"
+RAW_FILE = RESULTS_DIR / f"haqo_unified_multiscale_corrected_raw_{RUN_ID}.csv"
+SUMMARY_FILE = RESULTS_DIR / f"haqo_unified_multiscale_corrected_summary_{RUN_ID}.csv"
 
 RAW_FIELDS = [
     "run_id", "dataset_size", "database", "query_id", "phase",
@@ -187,7 +189,7 @@ def load_final_actions(path):
     if not path.exists():
         raise FileNotFoundError(
             f"Missing decisions file: {path}\n"
-            "Place haqo_final_hybrid_results.csv in your home folder."
+            "Place haqo_final_hybrid_results.csv in the package decisions/ folder."
         )
 
     actions = {}
@@ -404,7 +406,7 @@ def main():
     print("Connection: docker exec + psql local socket for ALL scales", flush=True)
     print("Database sessions: forced read-only", flush=True)
     print("Pair order: randomized per repetition with fixed seed", flush=True)
-    print("Cache policy: no cache clearing; order balancing only", flush=True)
+    print("Cache policy: no cache clearing; randomized pair order", flush=True)
 
     actions = load_final_actions(DECISIONS_FILE)
     print("\nFixed HAQO decisions:", flush=True)

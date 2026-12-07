@@ -82,3 +82,25 @@ decisions/haqo_final_hybrid_results.csv
 This package documents the corrected unified multi-scale evaluation.
 It does not claim that the results establish improvement for every
 query or every dataset scale.
+
+## 9. Reproduction Instructions
+
+### Prerequisites
+
+- Python 3.
+- Docker running.
+- An existing PostgreSQL Docker container named `haqo-postgres`.
+- PostgreSQL databases: `tpcds_1gb`, `tpcds_5gb`, and `tpcds_10gb`.
+- The required TPC-DS tables populated in each database.
+- The `psql` client available inside the PostgreSQL container.
+
+### Running the Experiment
+
+From the repository root, execute:
+
+```bash
+python3 scripts/haqo_unified_multiscale_controlled_corrected.py
+```
+
+The experiment uses three repetitions per query and condition.
+Existing result files are not overwritten.
