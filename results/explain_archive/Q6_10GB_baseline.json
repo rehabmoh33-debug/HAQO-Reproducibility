@@ -1,0 +1,95 @@
+[
+  {
+    "Plan": {
+      "Node Type": "Sort",
+      "Parallel Aware": false,
+      "Async Capable": false,
+      "Startup Cost": 1699802.71,
+      "Total Cost": 1700012.72,
+      "Plan Rows": 84007,
+      "Plan Width": 12,
+      "Sort Key": ["(sum(inv_quantity_on_hand)) DESC"],
+      "Plans": [
+        {
+          "Node Type": "Aggregate",
+          "Strategy": "Sorted",
+          "Partial Mode": "Finalize",
+          "Parent Relationship": "Outer",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Startup Cost": 1671648.54,
+          "Total Cost": 1692931.68,
+          "Plan Rows": 84007,
+          "Plan Width": 12,
+          "Group Key": ["inv_item_sk"],
+          "Plans": [
+            {
+              "Node Type": "Gather Merge",
+              "Parent Relationship": "Outer",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 1671648.54,
+              "Total Cost": 1691251.54,
+              "Plan Rows": 168014,
+              "Plan Width": 12,
+              "Workers Planned": 2,
+              "Plans": [
+                {
+                  "Node Type": "Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 1670648.51,
+                  "Total Cost": 1670858.53,
+                  "Plan Rows": 84007,
+                  "Plan Width": 12,
+                  "Sort Key": ["inv_item_sk"],
+                  "Plans": [
+                    {
+                      "Node Type": "Aggregate",
+                      "Strategy": "Hashed",
+                      "Partial Mode": "Partial",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Startup Cost": 1662937.42,
+                      "Total Cost": 1663777.49,
+                      "Plan Rows": 84007,
+                      "Plan Width": 12,
+                      "Group Key": ["inv_item_sk"],
+                      "Planned Partitions": 0,
+                      "Plans": [
+                        {
+                          "Node Type": "Seq Scan",
+                          "Parent Relationship": "Outer",
+                          "Parallel Aware": true,
+                          "Async Capable": false,
+                          "Relation Name": "inventory",
+                          "Alias": "inventory",
+                          "Startup Cost": 0.00,
+                          "Total Cost": 1412795.71,
+                          "Plan Rows": 50028342,
+                          "Plan Width": 8,
+                          "Filter": "(inv_quantity_on_hand > 50)"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "JIT": {
+      "Functions": 9,
+      "Options": {
+        "Inlining": true,
+        "Optimization": true,
+        "Expressions": true,
+        "Deforming": true
+      }
+    }
+  }
+]
