@@ -166,16 +166,53 @@ unified multi-scale fixed-policy evaluation.
 
 The corrected unified multi-scale evaluation applies
 a fixed HAQO policy across the three database scales.
-
 It does not independently retrain the policy for each
-scale.
+scale. It was not designed as a separate training/test
+generalization experiment.
 
-The available package does not establish a separate
-training/test split or an independent unseen-query
-generalization evaluation for this unified experiment.
+A retrospective Leave-One-Query-Out (LOQO) analysis
+was subsequently conducted on the 16 historical
+10GB action-evaluation records. In each fold, one
+query was held out, and action values were estimated
+from records belonging to the other queries that had
+the same observed hybrid state.
 
-The historical policy contains observed states only.
-No claim of generalization to unseen states is made.
+Across the eight held-out queries:
+- Three held-out queries had a state represented in
+  the remaining query records.
+- Five held-out queries had a state not represented
+  in the remaining records.
+- For these five unseen-state folds, the retrospective
+  analysis selected PostgreSQL Baseline as an
+  analysis-only fallback.
+- The original HAQO implementation does not provide
+  this fallback; its action-selection code raises an
+  error when no learned values are available for a state.
+- Mean held-out test reward was 0.0.
+- Mean regret relative to the best observed candidate
+  reward was 0.022571.
+
+The regret measure compares the selected action with
+the best reward observed among the candidate actions
+recorded for that held-out query (including baseline
+reward 0.0). It is not a global oracle measurement.
+
+The LOQO analysis is retrospective and uses the
+available historical records; it does not rerun database
+queries. Each query-action entry has a single recorded
+evaluation. Therefore, it should not be interpreted
+as an independently executed training/test experiment,
+or as evidence of generalization to unseen states.
+
+The analysis script is:
+`scripts/haqo_leave_one_query_out_analysis.py`
+
+The output is:
+`results/legacy_10gb/haqo_leave_one_query_out_results.csv`
+
+The historical policy itself remains limited to
+observed states. No generalization capability for
+unseen states is claimed.
 
 ## 12. Code Version
 

@@ -120,6 +120,7 @@ Directory:
 | `haqo_hybrid_training_history_10gb_corrected.csv` | Records query IDs, hybrid states, evaluated actions, baseline execution times, action execution times, observed rewards, and aggregated Q-values. |
 | `haqo_hybrid_q_table_10gb_corrected.csv` | Stores the aggregated value for each observed state-action pair. |
 | `haqo_hybrid_learned_policy_10gb_corrected.csv` | Stores the action with the highest aggregated value for each observed state. |
+| `haqo_leave_one_query_out_results.csv` | Retrospective leave-one-query-out analysis of the historical 10GB action-ranking records. |
 
 ### Value Estimation Method
 
@@ -153,6 +154,25 @@ state-action value estimation and action ranking.
 - The learned policy contains 6 observed states.
 - The policy describes decisions for observed states only;
   it does not establish generalization to unseen states.
+- A retrospective leave-one-query-out (LOQO) analysis is
+  provided in `scripts/haqo_leave_one_query_out_analysis.py`,
+  with its output in
+  `results/legacy_10gb/haqo_leave_one_query_out_results.csv`.
+- The LOQO analysis holds out one query at a time and estimates
+  action values using records from the other queries with the
+  same observed state.
+- Of the eight held-out queries, three had states represented
+  in the remaining records and five had unseen states.
+- For the five unseen-state folds, the analysis used
+  PostgreSQL Baseline as an analysis-only fallback. This
+  fallback is not implemented in the original HAQO policy.
+- Mean held-out test reward was 0.0. Mean regret relative to
+  the best observed candidate reward was 0.022571.
+- This is a retrospective analysis of sparse historical records,
+  with one recorded evaluation per query-action entry. It is
+  not an independently executed database test, a conventional
+  pre-defined training/test experiment, or evidence of
+  generalization to unseen states.
 - The associated generation script and original database
   inputs must be reviewed separately before claiming that
   this historical workflow can be independently reproduced.
