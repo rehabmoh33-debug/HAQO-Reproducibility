@@ -1,0 +1,9 @@
+query_id,hybrid_state,policy_action,policy_q_value,final_haqo_action,baseline_execution_ms,policy_action_execution_ms,final_haqo_execution_ms,improvement_percentage,decision
+Q10,"(3, 2, 1.0, 0, 2, 1, 2, 1, 0.5)",Nested Loop,0.5559097121985354,PostgreSQL Baseline,253.766,344.051,253.766,0.0,REJECT_ALTERNATIVE_KEEP_BASELINE
+Q3,"(2, 1, 1.1, 0, 2, 1, 2, 1, 0.5)",Nested Loop,0.0500904998315976,PostgreSQL Baseline,2493.396,3893.264,2493.396,0.0,REJECT_ALTERNATIVE_KEEP_BASELINE
+Q4,"(3, 2, 0.017, 1, 2, 1, 2, 1, 0.5)",Hash Join,0.0,PostgreSQL Baseline,3970.435,4086.41,3970.435,0.0,REJECT_ALTERNATIVE_KEEP_BASELINE
+Q5,"(3, 2, 0.015, 1, 2, 1, 2, 1, 0.5)",Hash Join,0.0,Hash Join,5189.924,4471.419,4471.419,13.844229703556355,SELECT_ALTERNATIVE
+Q6,"(3, 2, 0.33, 1, 0, 1, 1, 1, 0.2)",High work_mem,0.2249751217464353,High work_mem,5038.714,4756.063,4756.063,5.6095860967699265,SELECT_ALTERNATIVE
+Q7,"(3, 2, 0.015, 1, 1, 0, 1, 1, 0.0)",Hash Join,0.0,Hash Join,2600.034,2421.568,2421.568,6.863987163244784,SELECT_ALTERNATIVE
+Q8,"(3, 2, 0.009, 1, 2, 1, 2, 1, 0.5)",Nested Loop,0.1573627704616262,Nested Loop,1586.001,1477.595,1477.595,6.835178540240514,SELECT_ALTERNATIVE
+Q9,"(3, 2, 0.031, 0, 2, 1, 2, 1, 0.5)",PostgreSQL Baseline,0.0,PostgreSQL Baseline,2333.086,,2333.086,0.0,KEEP_BASELINE_POLICY

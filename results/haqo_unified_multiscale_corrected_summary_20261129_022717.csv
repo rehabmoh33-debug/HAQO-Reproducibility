@@ -1,0 +1,28 @@
+run_id,dataset_size,database,query_id,final_haqo_action,baseline_runs,haqo_runs,baseline_mean_ms,baseline_sd_ms,baseline_median_ms,haqo_mean_ms,haqo_sd_ms,haqo_median_ms,baseline_join_methods,haqo_join_methods,improvement_percentage,haqo_measurement_phase
+20261129_022717,1GB,tpcds_1gb,Q3,PostgreSQL Baseline,3,3,237.315,16.878,242.677,582.625,601.621,248.886,Hash Join,Hash Join,-2.559,HAQO_Baseline_Independently_Measured
+20261129_022717,1GB,tpcds_1gb,Q4,PostgreSQL Baseline,3,3,372.204,12.914,367.82,652.502,461.728,408.414,Hash Join,Hash Join,-11.036,HAQO_Baseline_Independently_Measured
+20261129_022717,1GB,tpcds_1gb,Q5,Hash Join,3,3,617.896,276.781,476.814,540.699,101.517,574.957,Hash Join;Nested Loop,Hash Join,-20.583,HAQO
+20261129_022717,1GB,tpcds_1gb,Q6,High work_mem,3,3,890.786,94.977,864.923,1290.665,788.776,881.109,,,-1.871,HAQO
+20261129_022717,1GB,tpcds_1gb,Q7,Hash Join,3,3,208.789,22.041,207.318,210.201,20.866,210.889,Hash Join,Hash Join,-1.722,HAQO
+20261129_022717,1GB,tpcds_1gb,Q8,Nested Loop,3,3,221.954,182.988,129.082,288.923,56.132,273.572,Hash Join,Nested Loop,-111.937,HAQO
+20261129_022717,1GB,tpcds_1gb,Q9,PostgreSQL Baseline,3,3,208.901,3.363,207.134,229.639,31.713,217.123,Hash Join,Hash Join,-4.822,HAQO_Baseline_Independently_Measured
+20261129_022717,1GB,tpcds_1gb,Q10,PostgreSQL Baseline,3,3,54.972,6.795,51.249,60.236,19.28,49.109,Hash Join,Hash Join,4.176,HAQO_Baseline_Independently_Measured
+20261129_022717,1GB,tpcds_1gb,TOTAL,Fixed HAQO decisions,,,,,2547.017,,,2864.059,,,-12.448,Sum of per-query medians
+20261129_022717,5GB,tpcds_5gb,Q3,PostgreSQL Baseline,3,3,3356.593,3355.311,1455.677,1601.586,194.306,1520.312,Hash Join,Hash Join,-4.44,HAQO_Baseline_Independently_Measured
+20261129_022717,5GB,tpcds_5gb,Q4,PostgreSQL Baseline,3,3,3835.253,351.685,3720.327,4617.813,1150.073,4339.349,Hash Join,Hash Join,-16.639,HAQO_Baseline_Independently_Measured
+20261129_022717,5GB,tpcds_5gb,Q5,Hash Join,3,3,3541.621,490.032,3395.037,2927.907,67.17,2896.254,Hash Join,Hash Join,14.692,HAQO
+20261129_022717,5GB,tpcds_5gb,Q6,High work_mem,3,3,4387.424,264.467,4253.421,4156.044,189.029,4080.385,,,4.068,HAQO
+20261129_022717,5GB,tpcds_5gb,Q7,Hash Join,3,3,2440.63,147.646,2388.51,2358.365,50.454,2353.74,Hash Join,Hash Join,1.456,HAQO
+20261129_022717,5GB,tpcds_5gb,Q8,Nested Loop,3,3,1292.424,130.108,1346.732,1624.48,222.483,1533.922,Hash Join,Nested Loop,-13.9,HAQO
+20261129_022717,5GB,tpcds_5gb,Q9,PostgreSQL Baseline,3,3,1687.573,341.317,1661.219,1515.527,265.828,1529.141,Hash Join,Hash Join,7.951,HAQO_Baseline_Independently_Measured
+20261129_022717,5GB,tpcds_5gb,Q10,PostgreSQL Baseline,3,3,354.243,222.354,227.075,225.002,4.977,226.475,Hash Join,Hash Join,0.264,HAQO_Baseline_Independently_Measured
+20261129_022717,5GB,tpcds_5gb,TOTAL,Fixed HAQO decisions,,,,,18447.998,,,18479.578,,,-0.171,Sum of per-query medians
+20261129_022717,10GB,tpcds_10gb,Q3,PostgreSQL Baseline,3,3,4726.335,125.417,4661.772,4821.94,463.153,4566.497,Hash Join,Hash Join,2.044,HAQO_Baseline_Independently_Measured
+20261129_022717,10GB,tpcds_10gb,Q4,PostgreSQL Baseline,3,3,9540.257,162.789,9526.421,9869.905,378.013,10028.609,Hash Join,Hash Join,-5.272,HAQO_Baseline_Independently_Measured
+20261129_022717,10GB,tpcds_10gb,Q5,Hash Join,3,3,9042.284,1430.353,8504.44,9628.034,2688.781,8095.249,Hash Join,Hash Join,4.811,HAQO
+20261129_022717,10GB,tpcds_10gb,Q6,High work_mem,3,3,16162.602,629.058,16247.964,12605.928,904.53,12610.678,,,22.386,HAQO
+20261129_022717,10GB,tpcds_10gb,Q7,Hash Join,3,3,5944.269,297.726,5773.353,6224.867,473.098,6057.366,Hash Join,Hash Join,-4.919,HAQO
+20261129_022717,10GB,tpcds_10gb,Q8,Nested Loop,3,3,2478.877,206.311,2481.666,2951.637,72.325,2953.921,Hash Join,Nested Loop,-19.03,HAQO
+20261129_022717,10GB,tpcds_10gb,Q9,PostgreSQL Baseline,3,3,4504.42,356.886,4483.392,4637.627,722.089,4273.525,Hash Join,Hash Join,4.681,HAQO_Baseline_Independently_Measured
+20261129_022717,10GB,tpcds_10gb,Q10,PostgreSQL Baseline,3,3,591.72,104.579,583.065,766.9,393.81,575.523,Hash Join,Hash Join,1.294,HAQO_Baseline_Independently_Measured
+20261129_022717,10GB,tpcds_10gb,TOTAL,Fixed HAQO decisions,,,,,52262.073,,,49161.368,,,5.933,Sum of per-query medians
