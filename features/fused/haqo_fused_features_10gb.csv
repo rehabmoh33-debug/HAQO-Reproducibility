@@ -1,0 +1,9 @@
+query_id,number_of_tables,number_of_joins,estimated_cost,estimated_rows,cardinality_error_ratio,query_type_code,join_complexity,aggregation_complexity,filter_complexity,sort_complexity,cardinality_risk,optimization_focus
+Q10,3,2,70992.3,14925,0.0150753768844221,0,2,1,2,1,0.5,aggregation
+Q3,2,1,462096.3,1990,0.0165829145728643,0,2,1,2,1,0.5,aggregation
+Q4,3,2,1135013.37,1990,0.0150753768844221,1,2,1,2,1,0.5,filter
+Q5,3,2,495918.78,41989,0.0151468241682345,1,2,1,2,1,0.5,join
+Q6,1,0,1699861.63,83188,1.22613838534404,1,0,1,1,1,0.2,aggregation
+Q7,2,1,1451838.02,1000,1.0,1,1,0,1,1,0.0,filter
+Q8,3,2,229672.96,1393,0.0150753768844221,1,2,1,2,1,0.5,join
+Q9,3,2,454199.46,1990,0.0165829145728643,0,2,1,2,1,0.5,aggregation

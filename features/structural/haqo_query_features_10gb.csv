@@ -1,0 +1,9 @@
+query_id,workload_group,number_of_tables,number_of_joins,has_filter,has_aggregation,has_sort,has_limit,planning_time_ms,baseline_execution_ms,estimated_cost,estimated_rows,actual_rows,cardinality_error_ratio,scan_type,join_type,aggregation_type
+Q10,OLAP,3,2,True,True,True,False,0.725,493.938,70992.3,14925,225,0.01507537688442211,Seq Scan,Hash Join,Aggregate
+Q3,OLAP,2,1,True,True,True,False,0.96,5818.388,462096.3,1990,33,0.016582914572864323,Seq Scan,Hash Join,Aggregate
+Q4,OLAP,3,2,True,True,True,False,0.507,9774.324,1135013.37,1990,30,0.01507537688442211,Seq Scan,Hash Join,Aggregate
+Q5,OLAP,3,2,True,True,True,False,1.046,8207.295,495918.78,41989,636,0.015146824168234537,Seq Scan,Hash Join,Aggregate
+Q6,OLAP,1,0,True,True,True,False,0.477,13594.623,1699861.63,83188,102000,1.22613838534404,Seq Scan,,Aggregate
+Q7,OLAP,2,1,True,False,True,True,0.645,6047.254,1451838.02,1000,1000,1.0,Seq Scan,Hash Join,
+Q8,OLAP,3,2,True,True,True,False,0.336,2368.662,229672.96,1393,21,0.01507537688442211,Seq Scan,Hash Join,Aggregate
+Q9,OLAP,3,2,True,True,True,False,0.421,4250.45,454199.46,1990,33,0.016582914572864323,Seq Scan,Hash Join,Aggregate

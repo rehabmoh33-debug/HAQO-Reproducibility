@@ -1,0 +1,9 @@
+query_id,query_type,join_complexity,aggregation_complexity,filter_complexity,sort_complexity,optimization_focus,cardinality_risk
+Q3,analytical,2,1,2,1,aggregation,0.5833
+Q4,transactional,2,1,2,1,filter,0.5833
+Q5,transactional,2,1,2,1,join,0.6667
+Q6,transactional,0,1,1,1,aggregation,0.0
+Q7,transactional,1,0,1,1,filter,0.2857
+Q8,transactional,2,1,2,1,join,0.5833
+Q9,analytical,2,1,2,1,aggregation,0.5833
+Q10,analytical,2,1,2,1,aggregation,0.5455

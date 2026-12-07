@@ -156,3 +156,50 @@ state-action value estimation and action ranking.
 - The associated generation script and original database
   inputs must be reviewed separately before claiming that
   this historical workflow can be independently reproduced.
+
+## 11. SQL Workload
+
+The exact SQL statements used in the corrected unified
+multi-scale experiment are provided separately:
+
+`sql/Q3_to_Q10/`
+
+The directory contains Q3 through Q10, extracted directly
+from the unified experiment script.
+
+## 12. Generated Feature Files
+
+The package includes the following 10GB feature snapshots:
+
+- Structural: `features/structural/`
+- Semantic: `features/semantic/`
+- Fused: `features/fused/`
+
+Each feature file contains eight records corresponding
+to Q3-Q10.
+
+Shared structural and semantic fields were checked for
+consistency between the respective feature files.
+
+These snapshots are documented separately from the
+unified multi-scale run-by-run measurements.
+
+## 13. Reproducibility Protocol
+
+Detailed experimental procedures, candidate planner
+settings, feature provenance, measurement limitations,
+historical learning artifacts, and training/test scope
+are documented in:
+
+`documentation/reproducibility_protocol.md`
+
+## 14. Query Plan Availability
+
+The experiment executed EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)
+and extracted actual join-method information.
+
+Complete EXPLAIN JSON documents for all 144 measurements
+were not retained in the current package.
+
+This limitation is explicitly documented in the
+reproducibility protocol.
